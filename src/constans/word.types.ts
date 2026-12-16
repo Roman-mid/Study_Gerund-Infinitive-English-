@@ -1,4 +1,5 @@
 export enum Word {
-  GERUND = "Gerund",
-  INFINITIVE = "Infinitive",
+  GERUND = 'Gerund',
+  INFINITIVE = 'Infinitive',
+  BOTH = 'Both',
 }

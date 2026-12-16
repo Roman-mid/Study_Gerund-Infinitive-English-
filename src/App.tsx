@@ -1,5 +1,6 @@
 import React from 'react';
-import { gerung, infinitive } from './constans/words';
+// import { wordsData, wordsDataLength } from './constans/words';
+import { newWordsData, newWordsDataLength } from './constans/newWords';
 import ModalScore from './components/ModalScore/ModalScore';
 import ModalWrongWords from './components/ModalWrongWords/ModalWrongWords';
 import { languages } from './constans/languages';
@@ -12,13 +13,14 @@ import { Word } from './constans/word.types';
 import './App.css';
 
 function App() {
-  const [infinitiveWords, setInfinitiveWords] = React.useState<string[][]>([
-    ...infinitive,
-  ]);
-  const [gerungWords, setGerungWords] = React.useState<string[][]>([...gerung]);
+  const [allWords, setAllWords] = React.useState<string[][]>([...newWordsData]);
+  // const [allWords, setAllWords] = React.useState<string[][]>([...wordsData]);
+
+  const allWordsLength = allWords.length;
+
   const [translate, setTranslate] = React.useState<string>('');
   const [languageTranslate, setLanguageTranslate] = React.useState<string>(
-    localStorage.getItem('lang') ?? ''
+    localStorage.getItem('lang') ?? '',
   );
   const [inputValue, setInputValue] = React.useState<string>('');
   const [isOpenLangs, setIsOpenLangs] = React.useState<boolean>(false);
@@ -47,39 +49,30 @@ function App() {
   const getWord = () => {
     setTranslate('');
     setMeaning(false);
-    let list: number = 0;
-    if (!infinitiveWords.length && !gerungWords.length) {
+
+    let wordInd: number = 0;
+
+    if (!allWordsLength) {
       return;
     }
-    if (infinitiveWords.length && gerungWords.length) {
-      list = getNumber(2);
-    }
-    if (!infinitiveWords.length && gerungWords.length) {
-      list = 1;
-    }
-    if (!gerungWords.length && infinitiveWords.length) {
-      list = 0;
-    }
 
-    if (list === 0) {
-      const wordInd: number = getNumber(infinitiveWords.length);
-      setWord(infinitiveWords[wordInd]);
-      setInfinitiveWords(
-        infinitiveWords.filter((arr) => arr !== infinitiveWords[wordInd])
-      );
-    } else {
-      const wordInd = getNumber(gerungWords.length);
-      setWord(gerungWords[wordInd]);
-      setGerungWords(gerungWords.filter((arr) => arr !== gerungWords[wordInd]));
-    }
+    wordInd = getNumber(allWordsLength);
+
+    setWord(allWords[wordInd]);
+    setAllWords((prev) =>
+      prev.filter((arr) => arr[0] !== allWords[wordInd][0]),
+    );
     setMeaning(false);
   };
 
-  const getResult = (categofy: string) => {
-    if (infinitive.includes(word) && categofy === Word.INFINITIVE) {
+  const getResult = (category: string) => {
+    if (word[2] === 'infinitive' && category === Word.INFINITIVE) {
       setCorrect('Correct');
       setScore({ ...score, correct: score.correct + 1 });
-    } else if (gerung.includes(word) && categofy === Word.GERUND) {
+    } else if (word[2] === 'gerund' && category === Word.GERUND) {
+      setCorrect('Correct');
+      setScore({ ...score, correct: score.correct + 1 });
+    } else if (word[2] === 'both' && category === Word.BOTH) {
       setCorrect('Correct');
       setScore({ ...score, correct: score.correct + 1 });
     } else {
@@ -92,7 +85,7 @@ function App() {
     setCount((prev) => prev + 1);
 
     setTimeout(() => {
-      if (count === infinitive.length + gerung.length - 1) {
+      if (count === newWordsDataLength - 1) {
         setFinish(true);
       }
       getWord();
@@ -105,8 +98,7 @@ function App() {
     setScore({ correct: 0, noCorrect: 0 });
     setFinish(false);
     setCount(0);
-    setGerungWords([...gerung]);
-    setInfinitiveWords([...infinitive]);
+    setAllWords([...newWordsData]);
     setNoCorrectWord([]);
   };
 
@@ -149,8 +141,8 @@ function App() {
           correct === 'Correct'
             ? 'App correct'
             : correct === 'False'
-            ? 'App noCorrect'
-            : 'App'
+              ? 'App noCorrect'
+              : 'App'
         }
       >
         <div className='container'>
@@ -170,6 +162,12 @@ function App() {
               >
                 {Word.INFINITIVE}
               </Button>
+              <Button
+                disabled={isDisabled}
+                onClick={() => getResult(Word.BOTH)}
+              >
+                {Word.BOTH}
+              </Button>
             </div>
             <Button
               className='btnTranslate'
@@ -187,7 +185,7 @@ function App() {
                   language.language,
                   translate,
                   setTranslate,
-                  setIsDisabled
+                  setIsDisabled,
                 )
               }
             >
@@ -219,7 +217,7 @@ function App() {
                 <p className='score'>no correct: {score.noCorrect} </p>
               </div>
               <p className='score'>
-                word number: {count} / {infinitive.length + gerung.length}
+                word number: {count} / {newWordsDataLength}
               </p>
             </>
           )}
@@ -228,7 +226,7 @@ function App() {
       {finish && (
         <ModalScore
           score={score}
-          numberWords={infinitive.length + gerung.length}
+          numberWords={newWordsDataLength}
           tryAgain={tryAgain}
           setModalWrongWords={setModalWrongWords}
           setFinish={setFinish}
