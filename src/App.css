@@ -88,7 +88,7 @@ button {
 }
 
 .btn {
-  width: 160px;
+  width: 110px;
   height: 40px;
   outline: none;
   border: 2px solid #240b36;
@@ -103,6 +103,41 @@ button {
 
 .btnModal {
   width: 300px;
+}
+
+.feedbackLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  max-width: calc(100vw - 40px);
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid #ffeb3b;
+  border-radius: 8px;
+  background: #240b36;
+  box-shadow: 0 4px 12px #240b3659;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.feedbackLink:hover {
+  background: #ffeb3b;
+  color: #240b36;
+  transform: translateY(-2px);
+}
+
+.feedbackLink:focus-visible {
+  outline: 3px solid #240b36;
+  outline-offset: 3px;
 }
 
 .btn:active {
