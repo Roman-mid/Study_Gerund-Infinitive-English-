@@ -59,17 +59,17 @@ function App() {
   };
 
   React.useEffect(() => {
-    // setTranslate('');
-    // setMeaning(false);
+    setTranslate('');
+    setMeaning(false);
 
-    // const wordInd = getNumber(newWordsData.length);
+    const wordInd = getNumber(newWordsData.length);
 
-    // setWord(newWordsData[wordInd]);
-    // setAllWords((prev) =>
-    //   prev.filter((arr) => arr[0] !== newWordsData[wordInd][0]),
-    // );
+    setWord(newWordsData[wordInd]);
+    setAllWords((prev) =>
+      prev.filter((arr) => arr[0] !== newWordsData[wordInd][0]),
+    );
 
-    getWord();
+    // getWord();
   }, []);
 
   const getResult = (category: string) => {
