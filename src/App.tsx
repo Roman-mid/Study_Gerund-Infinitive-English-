@@ -42,24 +42,32 @@ function App() {
 
   const language = languageTranslate ? JSON.parse(languageTranslate) : '';
 
-  const getWord = React.useCallback(() => {
+  const getWord = () => {
     setTranslate('');
     setMeaning(false);
 
-    if (!allWordsLength) {
+    if (!allWords.length) {
       return;
     }
 
-    const wordInd = getNumber(allWordsLength);
+    const wordInd = getNumber(allWords.length);
 
     setWord(allWords[wordInd]);
     setAllWords((prev) =>
       prev.filter((arr) => arr[0] !== allWords[wordInd][0]),
     );
-  }, [allWords, allWordsLength]);
+  };
 
   React.useEffect(() => {
-    getWord();
+    setTranslate('');
+    setMeaning(false);
+
+    const wordInd = getNumber(newWordsData.length);
+
+    setWord(newWordsData[wordInd]);
+    setAllWords((prev) =>
+      prev.filter((arr) => arr[0] !== newWordsData[wordInd][0]),
+    );
   }, []);
 
   const getResult = (category: string) => {
