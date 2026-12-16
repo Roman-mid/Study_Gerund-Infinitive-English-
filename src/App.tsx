@@ -60,7 +60,7 @@ function App() {
 
   React.useEffect(() => {
     getWord();
-  }, [getWord]);
+  }, []);
 
   const getResult = (category: string) => {
     if (word[2] === 'infinitive' && category === Word.INFINITIVE) {
