@@ -42,28 +42,25 @@ function App() {
 
   const language = languageTranslate ? JSON.parse(languageTranslate) : '';
 
-  React.useEffect(() => {
-    getWord();
-  }, []);
-
-  const getWord = () => {
+  const getWord = React.useCallback(() => {
     setTranslate('');
     setMeaning(false);
-
-    let wordInd: number = 0;
 
     if (!allWordsLength) {
       return;
     }
 
-    wordInd = getNumber(allWordsLength);
+    const wordInd = getNumber(allWordsLength);
 
     setWord(allWords[wordInd]);
     setAllWords((prev) =>
       prev.filter((arr) => arr[0] !== allWords[wordInd][0]),
     );
-    setMeaning(false);
-  };
+  }, [allWords, allWordsLength]);
+
+  React.useEffect(() => {
+    getWord();
+  }, [getWord]);
 
   const getResult = (category: string) => {
     if (word[2] === 'infinitive' && category === Word.INFINITIVE) {
