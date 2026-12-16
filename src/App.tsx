@@ -68,6 +68,8 @@ function App() {
     setAllWords((prev) =>
       prev.filter((arr) => arr[0] !== newWordsData[wordInd][0]),
     );
+
+    // getWord();
   }, []);
 
   const getResult = (category: string) => {
