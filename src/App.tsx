@@ -1,5 +1,4 @@
 import React from 'react';
-// import { wordsData, wordsDataLength } from './constans/words';
 import { newWordsData, newWordsDataLength } from './constans/newWords';
 import ModalScore from './components/ModalScore/ModalScore';
 import ModalWrongWords from './components/ModalWrongWords/ModalWrongWords';
@@ -14,7 +13,6 @@ import './App.css';
 
 function App() {
   const [allWords, setAllWords] = React.useState<string[][]>([...newWordsData]);
-  // const [allWords, setAllWords] = React.useState<string[][]>([...wordsData]);
 
   const allWordsLength = allWords.length;
 
@@ -46,11 +44,11 @@ function App() {
     setTranslate('');
     setMeaning(false);
 
-    if (!allWords.length) {
+    if (!allWordsLength) {
       return;
     }
 
-    const wordInd = getNumber(allWords.length);
+    const wordInd = getNumber(allWordsLength);
 
     setWord(allWords[wordInd]);
     setAllWords((prev) =>
@@ -154,6 +152,7 @@ function App() {
           <h1 className='title'>What do you need to use with the word?</h1>
           <h1 className={meaning ? 'meaning' : 'word'}>{showCorectWord()}</h1>
           <div className='btnsWrap'>
+            <p className='TEST'>TEST</p>
             <div className='btnChoose'>
               <Button
                 disabled={isDisabled}
