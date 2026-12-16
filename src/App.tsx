@@ -66,8 +66,6 @@ function App() {
     setAllWords((prev) =>
       prev.filter((arr) => arr[0] !== newWordsData[wordInd][0]),
     );
-
-    // getWord();
   }, []);
 
   const getResult = (category: string) => {
@@ -154,7 +152,6 @@ function App() {
           <h1 className='title'>What do you need to use with the word?</h1>
           <h1 className={meaning ? 'meaning' : 'word'}>{showCorectWord()}</h1>
           <div className='btnsWrap'>
-            <p className='TEST'>TEST</p>
             <div className='btnChoose'>
               <Button
                 disabled={isDisabled}
